@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carichi in chiaro · Turni, carichi e benessere</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1F5FD6; --deep:#0F3B8C; --sky:#EAF2FE; --sky2:#D6E5FB; --line:#CFDDF3;
+  --red:#E2262B; --amber:#E89B12; --green:#23995A; --ink:#10203F; --muted:#5B6B8C; --bg:#F3F7FD; --card:#fff;
+  --shadow:0 8px 24px rgba(15,59,140,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px}
+h1,h2,h3,.disp{font-family:"Archivo Black",Inter,system-ui,sans-serif;font-weight:400;margin:0;letter-spacing:-.2px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.hide{display:none!important}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+
+/* header */
+header{background:linear-gradient(100deg,var(--deep),var(--blue));color:#fff;padding:18px 28px 0}
+.hrow{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.mark{width:46px;height:46px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.brand h1{font-size:28px;line-height:1}
+.brand h1 span{color:#FFC9CA}
+.brand div{font-size:13px;opacity:.85;margin-top:5px}
+.hmeta{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hmeta input{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;padding:8px 12px;width:260px}
+.hmeta .per{font-size:13px;background:rgba(255,255,255,.14);border-radius:10px;padding:9px 12px;white-space:nowrap}
+.hbtn{background:#fff;color:var(--deep);border:0;border-radius:10px;padding:9px 14px;font-weight:700}
+nav{display:flex;gap:4px;margin-top:16px;overflow-x:auto}
+nav button{background:transparent;border:0;color:#fff;opacity:.78;padding:12px 16px;border-radius:12px 12px 0 0;font-weight:700;white-space:nowrap}
+nav button.on{background:var(--bg);color:var(--deep);opacity:1}
+main{padding:22px 28px 40px;max-width:1700px;margin:0 auto}
+.privacy{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:10px 14px;margin-bottom:18px;font-size:13px;color:var(--muted)}
+.privacy b{color:var(--ink)}
+.intro{margin:0 0 16px;color:var(--muted);max-width:980px;line-height:1.5}
+section h2{font-size:24px;color:var(--deep);margin-bottom:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.card h3{font-size:17px;color:var(--deep);margin-bottom:10px}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpi .lab{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kpi .val{font-family:"Archivo Black",Inter,sans-serif;font-size:38px;line-height:1.1;margin-top:6px}
+.kpi .sub{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.4}
+.kpi.r{border-top:5px solid var(--red)} .kpi.a{border-top:5px solid var(--amber)} .kpi.g{border-top:5px solid var(--green)} .kpi.b{border-top:5px solid var(--blue)}
+.kpi.r .val{color:var(--red)} .kpi.a .val{color:#B87400} .kpi.g .val{color:var(--green)} .kpi.b .val{color:var(--deep)}
+.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.signals li{margin:0 0 10px;line-height:1.45}
+.signals{padding-left:18px;margin:0}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:2px 7px;margin-right:6px;vertical-align:1px}
+.tag.r{background:#FDE3E3;color:#B3161B} .tag.a{background:#FCEFD3;color:#8C5A00} .tag.g{background:#DDF3E6;color:#16693D} .tag.b{background:var(--sky);color:var(--deep)}
+
+table{border-collapse:collapse;width:100%}
+th{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid #E5EDF9;vertical-align:middle}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.pr{cursor:pointer} tr.pr:hover td{background:#F5F9FF}
+.bar{height:10px;border-radius:6px;background:#E6EEFA;position:relative;min-width:120px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.band{font-weight:800;font-size:12px;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.band.g{background:#DDF3E6;color:#16693D} .band.a{background:#FCEFD3;color:#8C5A00} .band.r{background:#FDE3E3;color:#B3161B}
+.why{font-size:13px;color:var(--muted)}
+.detail td{background:#F8FBFF}
+.mini{display:flex;gap:2px;flex-wrap:wrap;margin:6px 0 10px}
+.mini span{width:24px;height:24px;border-radius:5px;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.comp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.comp div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px}
+.comp b{display:block;font-size:18px;color:var(--deep)}
+
+/* grid turni */
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px;font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:22px;height:22px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:11px}
+.wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow);max-height:72vh}
+.tg{border-collapse:separate;border-spacing:0;width:max-content}
+.tg th,.tg td{border:0;padding:0}
+.tg thead th{position:sticky;top:0;background:#fff;z-index:3;font-size:11px;text-transform:none;letter-spacing:0;text-align:center;padding:6px 0;border-bottom:2px solid var(--line);min-width:34px}
+.tg thead th.we{background:#F1F5FC}
+.tg .who{position:sticky;left:0;background:#fff;z-index:2;text-align:left;padding:0 10px;font-weight:700;white-space:nowrap;border-right:2px solid var(--line);min-width:150px;font-size:13px}
+.tg thead .who{z-index:4}
+.tg .who small{color:var(--muted);font-weight:600;margin-left:6px}
+.tg .who .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.tg td.c{width:34px;height:34px;text-align:center;font-size:12px;font-weight:800;border-bottom:1px solid #EEF3FB;border-right:1px solid #F2F6FC;cursor:pointer;position:relative;user-select:none}
+.tg td.c:hover{outline:2px solid var(--blue);outline-offset:-2px}
+.tg td.c sup{font-size:9px;position:absolute;right:2px;top:1px}
+.tg td.c.x::after{content:"";position:absolute;left:3px;top:3px;width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 1.5px #fff}
+.tg td.c.v{box-shadow:inset 3px 0 0 var(--red)}
+.tg td.c.v::before{content:"!";position:absolute;left:5px;bottom:1px;font-size:9px;color:var(--red)}
+.tg tr.sep td{height:10px;background:var(--bg);border:0}
+.tg tr.cov td.c{cursor:default;font-size:11px}
+.tg tr.cov td.c:hover{outline:0}
+.tg tr.cov .who{font-weight:600;color:var(--muted)}
+.k-M{background:#DCEAFF;color:#0F3B8C} .k-P{background:#9FC0F5;color:#0F3B8C} .k-N{background:#173E86;color:#fff}
+.k-D{background:#F6B7B9;color:#7A0F12} .k-S{background:#E9EEF6;color:#5B6B8C} .k-R{background:#fff;color:#A9B6CC}
+.k-F{background:#D7F0E1;color:#16693D} .k-A{background:#FFE0B8;color:#8C4A00} .k-L{background:#E9DDFB;color:#5A2C9C} .k-_{background:#fff;color:#ccc}
+.cv-ok{background:#E3F5EA;color:#16693D} .cv-lo{background:#FDE3E3;color:#B3161B} .cv-hi{background:#E6EEFA;color:#0F3B8C}
+
+#picker{position:fixed;z-index:50;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(15,59,140,.25);padding:12px;width:300px}
+#picker .codes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#picker .codes button{border:0;border-radius:8px;height:40px;font-weight:800}
+#picker .codes button small{display:block;font-size:9px;font-weight:600}
+#picker .opts{display:flex;gap:10px;align-items:center;margin-top:10px;font-size:13px;flex-wrap:wrap}
+#picker .ttl{font-weight:800;font-size:13px;margin-bottom:8px;color:var(--deep)}
+
+/* forms */
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:700;background:var(--blue);color:#fff}
+.btn.sec{background:#fff;color:var(--deep);border:1.5px solid var(--line)}
+.btn.red{background:var(--red)}
+.btn.sm{padding:6px 12px;font-size:13px}
+.fld{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:var(--muted)}
+.fld input,.fld select{border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;font-weight:600;color:var(--ink)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.set3{grid-template-columns:repeat(3,minmax(0,1fr))}
+input.tiny{width:70px;border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;text-align:right}
+select.tiny{border:1.5px solid var(--line);border-radius:8px;padding:6px 6px}
+.cand td{font-size:14px}
+.ok{color:var(--green);font-weight:700} .ko{color:var(--red);font-weight:700} .warn{color:#B87400;font-weight:700}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.quick button{border:1.5px solid #F3B5B7;background:#FFF5F5;color:#9E1418;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+
+/* survey */
+.cmp{display:grid;grid-template-columns:220px 1fr 1fr;gap:0}
+.cmp > div{padding:16px;border-bottom:1px solid var(--line)}
+.cmp .h{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:0}
+.cmp .t{font-family:"Archivo Black",sans-serif;color:var(--deep);font-size:18px}
+.big{font-family:"Archivo Black",sans-serif;font-size:34px;line-height:1}
+.big.s{color:var(--blue)} .big.m{color:var(--red)}
+.hbar{height:12px;background:#E6EEFA;border-radius:6px;margin:10px 0 8px;position:relative;overflow:hidden}
+.hbar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.note{font-size:13px;color:var(--muted);line-height:1.45}
+
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.set3{grid-template-columns:1fr}.cmp{grid-template-columns:1fr}.comp{grid-template-columns:repeat(2,1fr)}}
+@media print{header nav,.privacy,.noprint,#picker{display:none!important} header{background:#fff;color:var(--ink)} .hmeta input{color:var(--ink);border-color:#ccc} section{display:block!important;page-break-after:always} section.noprintsec{display:none!important} .card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div class="mark"><svg width="30" height="30" viewBox="0 0 30 30"><rect x="11" y="3" width="8" height="24" rx="2" fill="#E2262B"/><rect x="3" y="11" width="24" height="8" rx="2" fill="#E2262B"/></svg></div>
+    <div class="brand"><h1>Carichi <span>in chiaro</span></h1><div>Turni, carichi di lavoro e benessere per il coordinamento · prototipo del gruppo «La Sanità PArla Chiaro»</div></div>
+    <div class="hmeta">
+      <input id="reparto" aria-label="Reparto" placeholder="Reparto">
+      <div class="per" id="perLabel"></div>
+      <button class="hbtn noprint" id="bPrint">Stampa report</button>
+    </div>
+  </div>
+  <nav id="tabs">
+    <button data-t="dash" class="on">Cruscotto</button>
+    <button data-t="turni">Turni</button>
+    <button data-t="ben">Benessere</button>
+    <button data-t="copri">Chi può coprire?</button>
+    <button data-t="ind">Indagine vs reparto</button>
+    <button data-t="set">Impostazioni e dati</button>
+  </nav>
+</header>
+
+<main>
+  <div class="privacy noprint"><span>🔒</span><div><b>I dati restano in questo browser</b> e non vengono inviati a nessun server. Usate codici (es. INF-03), mai nomi. I dati caricati all'avvio sono <b>dimostrativi</b>. Per un uso reale servono informativa al personale, valutazione d'impatto privacy e accordo con le rappresentanze sindacali.</div></div>
+
+  <!-- CRUSCOTTO -->
+  <section id="t-dash">
+    <h2>Cruscotto del periodo</h2>
+    <p class="intro">Una lettura immediata di coperture, lavoro aggiuntivo, riposi e benessere. L'indice di carico è orientativo: serve a decidere dove intervenire per primo, non a giudicare le persone.</p>
+    <div class="grid kpis" id="kpis"></div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card"><h3>Segnali per il coordinamento</h3><ul class="signals" id="signals"></ul></div>
+      <div class="card" style="min-width:0"><h3>Copertura giorno per giorno</h3><div class="small muted" style="margin:-4px 0 8px">Infermieri presenti rispetto al fabbisogno, per turno.</div><div id="covmap" style="overflow:auto"></div></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Persone da attenzionare</h3><div class="small muted" style="margin:-4px 0 8px">Ordinate per indice di carico. Clicca una riga per vedere il dettaglio.</div><div style="overflow:auto"><table id="people"></table></div></div>
+  </section>
+
+  <!-- TURNI -->
+  <section id="t-turni" class="hide noprintsec">
+    <h2>Griglia turni</h2>
+    <p class="intro">Clicca una casella per cambiare il turno, segnare un <b>prolungamento</b> o un <b>turno aggiuntivo</b>. Il punto rosso indica un turno aggiuntivo, la barra rossa un riposo inferiore alle 11 ore prima del turno. Le ultime righe confrontano le presenze con il fabbisogno.</p>
+    <div class="legend" id="legend"></div>
+    <div class="wrap"><table class="tg" id="grid"></table></div>
+  </section>
+
+  <!-- BENESSERE -->
+  <section id="t-ben" class="hide noprintsec">
+    <h2>Check-in settimanale sul benessere</h2>
+    <p class="intro">Due domande a settimana, volontarie, con la stessa scala del vostro questionario. <b>Stanchezza</b>: «Ti capita di sentire una stanchezza difficile da recuperare prima del turno successivo?» (1 mai · 2 raramente · 3 a volte · 4 spesso · 5 quasi ogni giorno). <b>Aggressioni</b>: numero di episodi di insulto, minaccia o aggressione fisica subiti nella settimana.</p>
+    <div class="card"><div style="overflow:auto"><table id="well"></table></div></div>
+  </section>
+
+  <!-- COPRI -->
+  <section id="t-copri" class="hide noprintsec">
+    <h2>Chi può coprire il turno?</h2>
+    <p class="intro">Scegli giorno, turno e profilo. Lo strumento propone solo chi può lavorare rispettando i riposi (11 ore tra due turni), il limite di giorni consecutivi e le 48 ore settimanali. Mette prima chi ha il carico più basso, così il lavoro aggiuntivo ruota invece di ricadere sempre sulle stesse persone.</p>
+    <div class="card">
+      <div class="row">
+        <label class="fld">Giorno<select id="cDay"></select></label>
+        <label class="fld">Turno<select id="cShift"><option value="M">Mattina</option><option value="P">Pomeriggio</option><option value="N">Notte</option></select></label>
+        <label class="fld">Profilo<select id="cRole"><option value="INF">Infermiere/a</option><option value="OSS">OSS</option></select></label>
+        <button class="btn" id="cGo">Cerca</button>
+      </div>
+      <div style="margin-top:12px" class="small muted">Turni scoperti nel periodo (clicca per cercare):</div>
+      <div class="quick" id="cQuick"></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3 id="cTitle">Candidati</h3><div style="overflow:auto"><table id="cRes" class="cand"></table></div><div id="cExcl" class="note" style="margin-top:12px"></div></div>
+  </section>
+
+  <!-- INDAGINE -->
+  <section id="t-ind" class="hide">
+    <h2>Dalla percezione al dato</h2>
+    <p class="intro">A sinistra quello che hanno detto i 37 dipendenti del questionario (20 infermieri, 10 medici, 7 OSS), a destra quello che il reparto misura nel periodo. Il Direttore Generale ha chiesto proprio questo: dati su presenze, ore aggiuntive e posti scoperti per profilo e turno.</p>
+    <div class="card"><div class="cmp" id="cmp"></div></div>
+    <p class="note" style="margin-top:10px">Fonte a sinistra: questionario del gruppo, 37 partecipanti, scala a 5 livelli. I due lati non coincidono per popolazione e periodo: il confronto serve a capire dove la percezione trova riscontro nei numeri, non a sostituire l'una con l'altro.</p>
+  </section>
+
+  <!-- IMPOSTAZIONI -->
+  <section id="t-set" class="hide noprintsec">
+    <h2>Impostazioni e dati</h2>
+    <div class="grid set3">
+      <div class="card">
+        <h3>Periodo e reparto</h3>
+        <div class="grid" style="gap:10px">
+          <label class="fld">Primo giorno<input type="date" id="sStart"></label>
+          <label class="fld">Numero di giorni (7–42)<input type="number" id="sDays" min="7" max="42"></label>
+          <label class="fld">Pazienti ricoverati in media<input type="number" id="sPat" min="0"></label>
+          <button class="btn sec sm" id="sApplyPer">Applica periodo</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Fabbisogno per turno</h3>
+        <table id="needT"></table>
+        <h3 style="margin-top:16px">Orari dei turni</h3>
+        <table id="shiftT"></table>
+      </div>
+      <div class="card">
+        <h3>Regole e soglie</h3>
+        <table id="rulesT"></table>
+      </div>
+    </div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card">
+        <h3>Personale</h3>
+        <div class="small muted" style="margin:-4px 0 8px">Solo codici. Part-time in percentuale (100 = tempo pieno).</div>
+        <table id="staffT"></table>
+        <div class="row" style="margin-top:10px"><button class="btn sm" id="addInf">+ Infermiere/a</button><button class="btn sm" id="addOss">+ OSS</button></div>
+      </div>
+      <div class="grid" style="align-content:start">
+        <div class="card">
+          <h3>Pesi dell'indice di carico</h3>
+          <div class="small muted" style="margin:-4px 0 8px">Punti per ogni evento. Da concordare con medico competente, RSPP e rappresentanze.</div>
+          <table id="wT"></table>
+        </div>
+        <div class="card">
+          <h3>Salva e condividi</h3>
+          <div class="row">
+            <button class="btn" id="bExp">Esporta dati (.json)</button>
+            <label class="btn sec" style="display:inline-block">Importa dati<input type="file" id="bImp" accept=".json,application/json" hidden></label>
+            <button class="btn sec" id="bCsv">Indicatori (.csv)</button>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn sec" id="bDemo">Ricarica dati demo</button>
+            <button class="btn red" id="bEmpty">Svuota griglia</button>
+          </div>
+          <p class="note">Il salvataggio è automatico in questo browser. Per passare i dati a un altro computer usate Esporta e Importa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="picker" class="hide"></div>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const KEY='carichi-in-chiaro-v1';
+const CODES={M:'Mattina',P:'Pomeriggio',N:'Notte',D:'Doppio M+P',S:'Smonto',R:'Riposo',F:'Ferie',A:'Malattia',L:'Permesso',_:'Vuoto'};
+const WORK=['M','P','N','D'];
+const ABS=['F','A','L'];
+const WD=['Do','Lu','Ma','Me','Gi','Ve','Sa'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt1=x=>(Math.round(x*10)/10).toLocaleString('it-IT');
+const pct=x=>Math.round(x*100)+'%';
+
+const BASE={
+  v:1, reparto:'Medicina interna · demo', start:'2026-11-02', days:28, patients:24,
+  shifts:{M:{s:7,d:7},P:{s:14,d:7},N:{s:21,d:10}},
+  need:{INF:{M:4,P:3,N:2},OSS:{M:2,P:1,N:1}},
+  rules:{rest:11,maxWeek:48,contract:36,maxConsec:6,nightsMax:6,ratio:6,fatHigh:4},
+  w:{rest:12,extra:4,dbl:8,overH:0.5,nights:5,consec:10,fat:6,aggr:8},
+  staff:[], grid:{}, well:{}
+};
+
+/* ---------------- demo ---------------- */
+function demo(){
+  const s=JSON.parse(JSON.stringify(BASE));
+  const rot=['M','M','P','P','N','S','R'];
+  const inf=[0,1,2,3,4,5,6,0,2,4,6,3,5,1], oss=[0,2,4,6,1];
+  inf.forEach((o,i)=>s.staff.push({id:'i'+(i+1),code:'INF-'+String(i+1).padStart(2,'0'),role:'INF',pt:100,off:o}));
+  oss.forEach((o,i)=>s.staff.push({id:'o'+(i+1),code:'OSS-'+String(i+1).padStart(2,'0'),role:'OSS',pt:100,off:o}));
+  s.staff.forEach(p=>{s.grid[p.id]=Array.from({length:s.days},(_,d)=>rot[(d+p.off)%7]);delete p.off;});
+  const set=(id,d,v)=>{s.grid[id][d]=v};
+  // INF-03 malattia
+  for(let d=8;d<=12;d++) set('i3',d,'A');
+  // INF-05: molto lavoro aggiuntivo
+  set('i5',9,'M*'); set('i5',12,'D*'); set('i5',16,'P*'); set('i5',23,'M*'); set('i5',18,'M+2'); set('i5',24,'M+1'); set('i5',25,'M+1');
+  // INF-07
+  set('i7',7,'M*'); set('i7',14,'M*'); set('i7',21,'P*'); set('i7',10,'P+1');
+  // INF-09 e INF-11 coprono la malattia di INF-03
+  set('i9',11,'P*'); set('i11',8,'D*');
+  // prolungamenti sparsi
+  set('i1',1,'M+1'); set('i4',20,'M+1'); set('i8',15,'M+1'); set('i2',23,'P+1');
+  // INF-10 ferie, INF-12 permessi
+  for(let d=15;d<=21;d++) set('i10',d,'F');
+  set('i12',3,'L'); set('i12',4,'L');
+  // OSS
+  set('o2',17,'A'); set('o2',18,'A'); set('o4',17,'D*'); set('o1',22,'M+1'); set('o3',9,'M*');
+  // benessere: [stanchezza, aggressioni] per settimana
+  const W={i1:[[2,0],[3,0],[2,0],[3,0]],i2:[[3,0],[3,1],[4,0],[3,0]],i3:[[3,0],[4,0],[0,0],[3,0]],i4:[[2,0],[2,0],[3,0],[3,0]],
+    i5:[[4,0],[5,0],[5,1],[5,0]],i6:[[2,0],[2,0],[3,0],[2,0]],i7:[[4,0],[4,0],[4,0],[5,0]],i8:[[4,0],[3,0],[4,0],[5,0]],
+    i9:[[3,0],[3,0],[4,0],[3,0]],i10:[[3,0],[3,0],[0,0],[2,0]],i11:[[4,0],[4,0],[5,0],[3,1]],i12:[[2,0],[0,0],[3,0],[2,0]],
+    o1:[[3,1],[3,0],[3,0],[3,0]],o2:[[3,0],[3,0],[0,0],[3,0]],o3:[[2,0],[3,0],[2,0],[2,0]],o4:[[4,0],[4,0],[4,0],[4,0]],o5:[[2,0],[2,0],[2,0],[3,0]],i13:[[3,0],[2,0],[3,0],[3,0]],i14:[[2,0],[3,0],[3,0],[2,0]]};
+  for(const id in W) s.well[id]=W[id].map(([f,a])=>({f,a}));
+  return s;
+}
+
+/* ---------------- stato ---------------- */
+let S;
+function load(){
+  try{const raw=localStorage.getItem(KEY); if(raw){const o=JSON.parse(raw); if(o&&o.v===1&&o.staff) return o;}}catch(e){}
+  return demo();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+S=load();
+
+function parse(c){
+  const m=/^([MPNDSRFAL]?)(\*?)(?:\+(\d))?$/.exec(c||'')||[];
+  return {k:m[1]||'',x:!!m[2],e:+(m[3]||0)};
+}
+function fmtCell(o){return o.k?(o.k+(o.x?'*':'')+(o.e?'+'+o.e:'')):''}
+function dayDate(d){const t=new Date(S.start+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+d);return t;}
+function dLabel(d,long){const t=dayDate(d);return WD[t.getUTCDay()]+' '+t.getUTCDate()+(long?'/'+(t.getUTCMonth()+1):'');}
+function isWE(d){const g=dayDate(d).getUTCDay();return g===0||g===6;}
+function weeks(){return Math.ceil(S.days/7);}
+function interval(k,d,e){
+  const sh=S.shifts;
+  if(k==='M') return {s:d*24+sh.M.s,e:d*24+sh.M.s+sh.M.d+e};
+  if(k==='P') return {s:d*24+sh.P.s,e:d*24+sh.P.s+sh.P.d+e};
+  if(k==='N') return {s:d*24+sh.N.s,e:d*24+sh.N.s+sh.N.d+e};
+  if(k==='D') return {s:d*24+sh.M.s,e:d*24+sh.P.s+sh.P.d+e};
+  return null;
+}
+
+/* ---------------- analisi per persona ---------------- */
+function analyze(p,gridOverride){
+  const g=gridOverride||S.grid[p.id]||[];
+  const R=S.rules, W=S.w;
+  const iv=[]; let hours=0,nights=0,dbl=0,extra=0,prolong=0,extH=0; const abs={A:0,F:0,L:0};
+  for(let d=0;d<S.days;d++){
+    const c=parse(g[d]);
+    if(ABS.includes(c.k)) abs[c.k]++;
+    if(!WORK.includes(c.k)) continue;
+    const it=interval(c.k,d,c.e); it.d=d; iv.push(it);
+    hours+=it.e-it.s;
+    if(c.k==='N') nights++;
+    if(c.k==='D') dbl++;
+    if(c.x) extra++;
+    if(c.e>0){prolong++;extH+=c.e;}
+  }
+  iv.sort((a,b)=>a.s-b.s);
+  const viol=[];
+  for(let i=1;i<iv.length;i++){const gap=iv[i].s-iv[i-1].e; if(gap<R.rest) viol.push({d:iv[i].d,gap});}
+  // giorni consecutivi con inizio turno
+  let run=0,maxRun=0,consecEx=0,flagged=false;
+  for(let d=0;d<S.days;d++){
+    const k=parse(g[d]).k;
+    if(WORK.includes(k)){run++; if(run>maxRun)maxRun=run; if(run>R.maxConsec&&!flagged){consecEx++;flagged=true;}}
+    else{run=0;flagged=false;}
+  }
+  // ore su 7 giorni mobili
+  let maxWeek=0;
+  for(let d=0;d+7<=S.days||d===0;d++){
+    let h=0; for(const it of iv) if(it.d>=d&&it.d<d+7) h+=it.e-it.s;
+    if(h>maxWeek)maxWeek=h; if(d+7>=S.days)break;
+  }
+  const absDays=abs.A+abs.F+abs.L;
+  const expected=R.contract/7*(S.days-absDays)*(p.pt||100)/100;
+  const over=Math.max(0,hours-expected);
+  const wl=(S.well[p.id]||[]).slice(0,weeks());
+  const fv=wl.map(x=>x&&x.f).filter(x=>x>0);
+  const fat=fv.length?fv.reduce((a,b)=>a+b,0)/fv.length:null;
+  const aggr=wl.reduce((a,x)=>a+((x&&x.a)||0),0);
+  const addl=extra+prolong+dbl; // lavoro aggiuntivo: turni aggiuntivi, prolungamenti, doppi
+  const comp={
+    rest:viol.length*W.rest,
+    extra:(extra+prolong)*W.extra,
+    dbl:dbl*W.dbl,
+    over:Math.min(20,over*W.overH),
+    nights:Math.max(0,nights-R.nightsMax)*W.nights,
+    consec:consecEx*W.consec+(maxWeek>R.maxWeek?W.consec:0),
+    fat:fat?Math.max(0,fat-1)*W.fat:0,
+    aggr:aggr*W.aggr
+  };
+  const score=Math.min(100,Math.round(Object.values(comp).reduce((a,b)=>a+b,0)));
+  const band=score>=60?'r':score>=30?'a':'g';
+  const why=[];
+  if(viol.length) why.push(viol.length+(viol.length>1?' riposi':' riposo')+' sotto le '+R.rest+' ore');
+  if(addl) why.push(addl+' tra prolungamenti, aggiuntivi e doppi');
+  if(over>=12) why.push('+'+fmt1(over)+' h oltre contratto');
+  if(nights>R.nightsMax) why.push(nights+' notti');
+  if(maxRun>R.maxConsec) why.push(maxRun+' giorni di fila');
+  if(maxWeek>R.maxWeek) why.push(maxWeek+' h in 7 giorni');
+  if(fat&&fat>=R.fatHigh) why.push('stanchezza '+fmt1(fat)+'/5');
+  if(aggr) why.push(aggr+(aggr>1?' aggressioni':' aggressione'));
+  return {p,hours,nights,dbl,extra,prolong,extH,addl,viol,maxRun,maxWeek,abs,expected,over,fat,aggr,comp,score,band,why};
+}
+function coverage(){
+  const out={INF:{M:[],P:[],N:[]},OSS:{M:[],P:[],N:[]}};
+  for(let d=0;d<S.days;d++) for(const r of ['INF','OSS']) for(const k of ['M','P','N']) out[r][k][d]=0;
+  for(const p of S.staff){const g=S.grid[p.id]||[];
+    for(let d=0;d<S.days;d++){const k=parse(g[d]).k; const r=p.role;
+      if(k==='M'||k==='D') out[r].M[d]++; if(k==='P'||k==='D') out[r].P[d]++; if(k==='N') out[r].N[d]++;}}
+  return out;
+}
+function allStats(){
+  const A=S.staff.map(p=>analyze(p)); const C=coverage();
+  let need=0,miss=0; const missBy={INF:{M:0,P:0,N:0},OSS:{M:0,P:0,N:0}}; const gapDays={INF:{M:0,P:0,N:0},OSS:{M:0,P:0,N:0}};
+  const gaps=[];
+  for(const r of ['INF','OSS']) for(const k of ['M','P','N']) for(let d=0;d<S.days;d++){
+    const n=S.need[r][k]; need+=n; const m=Math.max(0,n-C[r][k][d]); miss+=m; missBy[r][k]+=m; if(m){gapDays[r][k]++; gaps.push({d,k,r,m});}
+  }
+  const ratios={M:[],P:[],N:[]};
+  for(const k of ['M','P','N']) for(let d=0;d<S.days;d++){const n=C.INF[k][d]; ratios[k].push(n?S.patients/n:Infinity);}
+  return {A,C,need,miss,missBy,gapDays,gaps,ratios};
+}
+
+/* ---------------- render: cruscotto ---------------- */
+function kpi(cls,lab,val,sub){return `<div class="card kpi ${cls}"><div class="lab">${lab}</div><div class="val">${val}</div><div class="sub">${sub}</div></div>`;}
+function renderDash(){
+  const st=allStats(), A=st.A, R=S.rules, n=A.length||1;
+  const cov=st.need?1-st.miss/st.need:1;
+  const viol=A.reduce((a,x)=>a+x.viol.length,0), violP=A.filter(x=>x.viol.length).length;
+  const addl=A.reduce((a,x)=>a+x.addl,0), ge3=A.filter(x=>x.addl>=3).length, ge6=A.filter(x=>x.addl>=6).length;
+  const over=A.reduce((a,x)=>a+x.over,0);
+  const withF=A.filter(x=>x.fat!==null), hiF=withF.filter(x=>x.fat>=R.fatHigh).length;
+  const aggr=A.reduce((a,x)=>a+x.aggr,0), aggrP=A.filter(x=>x.aggr).length;
+  const absA=A.reduce((a,x)=>a+x.abs.A,0), absL=A.reduce((a,x)=>a+x.abs.L,0), absF=A.reduce((a,x)=>a+x.abs.F,0);
+  const avgR=k=>{const v=st.ratios[k].filter(isFinite);return v.length?v.reduce((a,b)=>a+b,0)/v.length:0};
+  const worst=Math.max(...['M','P','N'].flatMap(k=>st.ratios[k].filter(isFinite)),0);
+  const overRatio=['M','P','N'].reduce((a,k)=>a+st.ratios[k].filter(x=>x>R.ratio).length,0), totSh=S.days*3;
+  $('kpis').innerHTML=
+    kpi(cov>=.97?'g':cov>=.9?'a':'r','Posti coperti',pct(cov),`${st.miss} posti scoperti su ${st.need} previsti (infermieri ${sum(st.missBy.INF)}, OSS ${sum(st.missBy.OSS)})`)+
+    kpi(overRatio/totSh>.3?'r':overRatio?'a':'g','Pazienti per infermiere','1:'+fmt1(avgR('M')),`Mattina 1:${fmt1(avgR('M'))} · Pom. 1:${fmt1(avgR('P'))} · Notte 1:${fmt1(avgR('N'))}. Peggiore 1:${fmt1(worst)}. Oltre la soglia 1:${R.ratio} in ${overRatio} turni su ${totSh}`)+
+    kpi(viol?'r':'g','Riposi sotto le '+R.rest+' ore',viol,`${violP} persone coinvolte. Il D.Lgs. 66/2003 (art. 7) prevede 11 ore consecutive ogni 24`)+
+    kpi(ge3/n>.5?'r':ge3?'a':'g','Lavoro aggiuntivo',addl,`Prolungamenti, turni aggiuntivi e doppi. ${ge3} persone su ${A.length} (${pct(ge3/n)}) ne hanno almeno 3, ${ge6} almeno 6`)+
+    kpi(over>40?'r':over>10?'a':'g','Ore oltre contratto',fmt1(over)+' h',`Stima rispetto a ${R.contract} h settimanali, al netto di ferie, malattie e permessi: ore da recuperare o da retribuire`)+
+    kpi(withF.length&&hiF/withF.length>.4?'r':hiF?'a':'g','Stanchezza alta',withF.length?pct(hiF/withF.length):'—',`${hiF} persone su ${withF.length} che hanno risposto riferiscono, in media, una stanchezza «spesso» o «quasi ogni giorno»`)+
+    kpi(aggr?'r':'g','Aggressioni segnalate',aggr,`${aggrP} persone coinvolte. Insulti, minacce o aggressioni fisiche, dal check-in settimanale`)+
+    kpi('b','Assenze per tipo',absA+absL+absF+' gg',`Malattia ${absA} · permessi ${absL} · ferie ${absF}. Ogni tipo richiede una risposta diversa`);
+  // people
+  const rows=A.slice().sort((a,b)=>b.score-a.score);
+  const bandTxt={g:'Sostenibile',a:'Da monitorare',r:'Intervenire'}, col={g:'var(--green)',a:'var(--amber)',r:'var(--red)'};
+  let h=`<thead><tr><th>Codice</th><th>Indice di carico</th><th></th><th class="num">Ore</th><th class="num">Notti</th><th class="num">Aggiuntivo</th><th class="num">Riposi &lt;${R.rest}h</th><th class="num">Stanch.</th><th>Perché</th></tr></thead><tbody>`;
+  for(const x of rows){
+    h+=`<tr class="pr" data-id="${x.p.id}"><td><b>${esc(x.p.code)}</b> <span class="small muted">${x.p.role}</span></td>
+      <td><div class="bar"><i style="width:${x.score}%;background:${col[x.band]}"></i></div></td>
+      <td><span class="band ${x.band}">${x.score} · ${bandTxt[x.band]}</span></td>
+      <td class="num">${fmt1(x.hours)}</td><td class="num">${x.nights}</td><td class="num">${x.addl}</td><td class="num">${x.viol.length?'<b class="ko">'+x.viol.length+'</b>':0}</td>
+      <td class="num">${x.fat!==null?fmt1(x.fat):'—'}</td><td class="why">${x.why.join(' · ')||'nessun segnale'}</td></tr>
+      <tr class="detail hide" id="det-${x.p.id}"><td colspan="9">${detail(x)}</td></tr>`;
+  }
+  $('people').innerHTML=h+'</tbody>';
+  $('people').querySelectorAll('tr.pr').forEach(tr=>tr.onclick=()=>$('det-'+tr.dataset.id).classList.toggle('hide'));
+  // signals
+  $('signals').innerHTML=signals(st).map(s=>`<li><span class="tag ${s[0]}">${s[1]}</span>${s[2]}</li>`).join('')||'<li>Nessun segnale rilevante nel periodo.</li>';
+  // covmap
+  let cm='<table class="tg"><thead><tr><th class="who">Infermieri</th>';
+  for(let d=0;d<S.days;d++) cm+=`<th class="${isWE(d)?'we':''}">${dLabel(d)}</th>`;
+  cm+='</tr></thead><tbody>';
+  for(const k of ['M','P','N']){cm+=`<tr class="cov"><td class="who">${CODES[k]} <small>fabb. ${S.need.INF[k]}</small></td>`;
+    for(let d=0;d<S.days;d++){const v=st.C.INF[k][d],nd=S.need.INF[k];cm+=`<td class="c ${v<nd?'cv-lo':v>nd?'cv-hi':'cv-ok'}">${v}</td>`;}cm+='</tr>';}
+  $('covmap').innerHTML=cm+'</tbody></table>';
+}
+function sum(o){return Object.values(o).reduce((a,b)=>a+b,0)}
+function detail(x){
+  const g=S.grid[x.p.id]||[];
+  let m='<div class="mini">';
+  for(let d=0;d<S.days;d++){const c=parse(g[d]);const v=x.viol.some(q=>q.d===d);m+=`<span class="k-${c.k||'_'}" title="${dLabel(d,1)} · ${CODES[c.k||'_']}${c.x?' · aggiuntivo':''}${c.e?' · +'+c.e+'h':''}" style="${v?'box-shadow:inset 0 -3px 0 var(--red)':''}${c.x?';outline:2px solid var(--red)':''}">${c.k||''}</span>`;}
+  m+='</div>';
+  const L={rest:'Riposi brevi',extra:'Aggiuntivi e prolung.',dbl:'Doppi turni',over:'Ore oltre contratto',nights:'Notti oltre soglia',consec:'Giorni di fila / 48 h',fat:'Stanchezza',aggr:'Aggressioni'};
+  let c='<div class="comp">';
+  for(const k in L) c+=`<div>${L[k]}<b>${Math.round(x.comp[k])} pt</b></div>`;
+  c+='</div>';
+  const vtxt=x.viol.map(v=>`${dLabel(v.d,1)} (${v.gap} h)`).join(', ');
+  return m+c+`<p class="note" style="margin:10px 0 0">Ore lavorate ${fmt1(x.hours)} su ${fmt1(x.expected)} attese · massimo ${x.maxRun} giorni consecutivi · ${x.maxWeek} h nei 7 giorni più pesanti${vtxt?' · riposi brevi prima del turno del '+vtxt:''}.</p>`;
+}
+function signals(st){
+  const out=[], R=S.rules, A=st.A;
+  for(const r of ['INF','OSS']) for(const k of ['M','P','N']){
+    const gd=st.gapDays[r][k]; if(!gd) continue;
+    const share=gd/S.days, who=r==='INF'?'infermieri':'OSS';
+    if(share>=.5) out.push(['r','Strutturale',`Mancano ${who} nel turno di ${CODES[k].toLowerCase()} in ${gd} giorni su ${S.days}: è una carenza stabile, va portata al fabbisogno di personale, non coperta con straordinari.`]);
+    else if(share>=.15) out.push(['a','Ricorrente',`${CODES[k]}: ${who} sotto fabbisogno in ${gd} giorni. Verificare se coincide con assenze programmabili.`]);
+    else out.push(['b','Temporaneo',`${CODES[k]}: ${who} sotto fabbisogno in ${gd} giorni, probabilmente legati ad assenze impreviste.`]);
+  }
+  const pm=A.reduce((a,x)=>a+x.viol.length,0);
+  if(pm) out.push(['r','Riposi',`${pm} rientri con meno di ${R.rest} ore di riposo, quasi sempre dopo un pomeriggio seguito da una mattina o dopo un doppio turno. Rivedere queste sequenze nella pianificazione.`]);
+  const tot=A.reduce((a,x)=>a+x.addl,0);
+  if(tot){const top=A.slice().sort((a,b)=>b.addl-a.addl).slice(0,3); const tt=top.reduce((a,x)=>a+x.addl,0);
+    if(tt/tot>=.5) out.push(['a','Equità',`${top.map(x=>x.p.code).join(', ')} hanno svolto ${pct(tt/tot)} del lavoro aggiuntivo. Ruotare le coperture con «Chi può coprire?».`]);}
+  const red=A.filter(x=>x.band==='r');
+  if(red.length) out.push(['r','Persone',`${red.map(x=>x.p.code).join(', ')} in fascia rossa: prevedere un colloquio e riposi garantiti nel prossimo periodo.`]);
+  const fat=A.filter(x=>x.fat!==null&&x.fat>=R.fatHigh), resp=A.filter(x=>x.fat!==null).length;
+  if(resp&&fat.length/resp>.3) out.push(['a','Benessere',`${fat.length} persone su ${resp} riferiscono stanchezza difficile da recuperare. Va letto insieme ai carichi, non come fragilità individuale.`]);
+  const ag=A.reduce((a,x)=>a+x.aggr,0);
+  if(ag) out.push(['r','Sicurezza',`${ag} aggressioni segnalate nel periodo: verificare che siano state registrate nel sistema aziendale di segnalazione e offerto supporto.`]);
+  return out;
+}
+
+/* ---------------- render: griglia ---------------- */
+function renderLegend(){
+  $('legend').innerHTML=['M','P','N','D','S','R','F','A','L'].map(k=>`<span><i class="k-${k}">${k}</i>${CODES[k]}</span>`).join('')+
+   `<span><i class="k-M" style="position:relative">M<b style="position:absolute;left:2px;top:2px;width:6px;height:6px;border-radius:50%;background:var(--red)"></b></i>Turno aggiuntivo</span><span><i class="k-M">M<sup style="font-size:8px">+1</sup></i>Prolungamento</span>`;
+}
+function renderGrid(){
+  const st=allStats(); const vmap={}; st.A.forEach(x=>vmap[x.p.id]=new Set(x.viol.map(v=>v.d)));
+  const col={g:'var(--green)',a:'var(--amber)',r:'var(--red)'};
+  let h='<thead><tr><th class="who">Personale</th>';
+  for(let d=0;d<S.days;d++) h+=`<th class="${isWE(d)?'we':''}">${dLabel(d)}</th>`;
+  h+='</tr></thead><tbody>';
+  for(const role of ['INF','OSS']){
+    for(const p of S.staff.filter(q=>q.role===role)){
+      const x=st.A.find(a=>a.p.id===p.id);
+      h+=`<tr><td class="who"><span class="dot" style="background:${col[x.band]}" title="Indice ${x.score}"></span>${esc(p.code)}<small>${p.pt!==100?p.pt+'%':''}</small></td>`;
+      const g=S.grid[p.id]||[];
+      for(let d=0;d<S.days;d++){const c=parse(g[d]);
+        h+=`<td class="c k-${c.k||'_'}${c.x?' x':''}${vmap[p.id].has(d)?' v':''}" data-p="${p.id}" data-d="${d}">${c.k||'·'}${c.e?'<sup>+'+c.e+'</sup>':''}</td>`;}
+      h+='</tr>';
+    }
+    h+=`<tr class="sep"><td class="who" style="background:var(--bg)"></td><td colspan="${S.days}"></td></tr>`;
+    for(const k of ['M','P','N']){
+      h+=`<tr class="cov"><td class="who">${role} · ${CODES[k]} <small>fabb. ${S.need[role][k]}</small></td>`;
+      for(let d=0;d<S.days;d++){const v=st.C[role][k][d],nd=S.need[role][k];h+=`<td class="c ${v<nd?'cv-lo':v>nd?'cv-hi':'cv-ok'}">${v}</td>`;}
+      h+='</tr>';
+    }
+    h+=`<tr class="sep"><td class="who" style="background:var(--bg)"></td><td colspan="${S.days}"></td></tr>`;
+  }
+  $('grid').innerHTML=h+'</tbody>';
+}
+$('grid').addEventListener('click',e=>{const td=e.target.closest('td.c[data-p]'); if(td) openPicker(td);});
+function openPicker(td){
+  const id=td.dataset.p,d=+td.dataset.d,p=S.staff.find(q=>q.id===id);
+  const cur=parse(S.grid[id][d]);
+  const pk=$('picker');
+  pk.innerHTML=`<div class="ttl">${esc(p.code)} · ${dLabel(d,1)}</div><div class="codes">${['M','P','N','D','S','R','F','A','L','_'].map(k=>`<button data-k="${k}" class="k-${k}" style="${cur.k===(k==='_'?'':k)?'outline:2px solid var(--blue)':''}">${k==='_'?'∅':k}<small>${CODES[k].split(' ')[0]}</small></button>`).join('')}</div>
+   <div class="opts"><label><input type="checkbox" id="pkX" ${cur.x?'checked':''}> Turno aggiuntivo</label>
+   <label>Prolungamento <select id="pkE" class="tiny">${[0,1,2,3,4].map(v=>`<option value="${v}" ${cur.e===v?'selected':''}>${v?'+'+v+' h':'nessuno'}</option>`).join('')}</select></label></div>`;
+  pk.classList.remove('hide');
+  const r=td.getBoundingClientRect();
+  let x=r.left, y=r.bottom+6; if(x+310>innerWidth) x=innerWidth-316; if(y+200>innerHeight) y=r.top-206;
+  pk.style.left=x+'px'; pk.style.top=y+'px';
+  const apply=k=>{const kk=k==='_'?'':k; const o={k:kk,x:WORK.includes(kk)&&$('pkX').checked,e:WORK.includes(kk)?+$('pkE').value:0}; S.grid[id][d]=fmtCell(o); save(); renderAll();};
+  pk.querySelectorAll('.codes button').forEach(b=>b.onclick=()=>{apply(b.dataset.k); pk.classList.add('hide');});
+  $('pkX').onchange=$('pkE').onchange=()=>{if(WORK.includes(cur.k)) apply(cur.k); openPicker(document.querySelector(`td.c[data-p="${id}"][data-d="${d}"]`));};
+}
+document.addEventListener('mousedown',e=>{const pk=$('picker'); if(!pk.classList.contains('hide')&&!pk.contains(e.target)&&!e.target.closest('td.c[data-p]')) pk.classList.add('hide');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape') $('picker').classList.add('hide');});
+
+/* ---------------- render: benessere ---------------- */
+function renderWell(){
+  const W=weeks();
+  let h='<thead><tr><th>Codice</th>';
+  for(let w=0;w<W;w++){const a=w*7,b=Math.min(S.days-1,a+6);h+=`<th>Settimana ${w+1}<br><span style="font-weight:600;text-transform:none;letter-spacing:0">${dLabel(a,1)} – ${dLabel(b,1)}</span></th>`;}
+  h+='<th class="num">Media stanchezza</th><th class="num">Aggressioni</th></tr></thead><tbody>';
+  const opts=['—','1 mai','2 raramente','3 a volte','4 spesso','5 quasi ogni giorno'];
+  for(const p of S.staff){
+    const wl=S.well[p.id]||(S.well[p.id]=[]);
+    h+=`<tr><td><b>${esc(p.code)}</b> <span class="small muted">${p.role}</span></td>`;
+    for(let w=0;w<W;w++){const x=wl[w]||{f:0,a:0};
+      h+=`<td style="white-space:nowrap"><select class="tiny" data-p="${p.id}" data-w="${w}" data-f="f">${opts.map((o,i)=>`<option value="${i}" ${x.f===i?'selected':''}>${o}</option>`).join('')}</select>
+      <input class="tiny" style="width:54px" type="number" min="0" max="20" title="Aggressioni nella settimana" data-p="${p.id}" data-w="${w}" data-f="a" value="${x.a||0}"></td>`;}
+    const an=analyze(p);
+    h+=`<td class="num"><b class="${an.fat>=S.rules.fatHigh?'ko':''}">${an.fat!==null?fmt1(an.fat):'—'}</b></td><td class="num">${an.aggr?'<b class="ko">'+an.aggr+'</b>':0}</td></tr>`;
+  }
+  $('well').innerHTML=h+'</tbody>';
+  $('well').querySelectorAll('[data-f]').forEach(el=>el.onchange=()=>{
+    const wl=S.well[el.dataset.p]||(S.well[el.dataset.p]=[]); const w=+el.dataset.w; wl[w]=wl[w]||{f:0,a:0};
+    wl[w][el.dataset.f]=Math.max(0,+el.value||0); save(); renderAll(true);
+  });
+}
+
+/* ---------------- chi può coprire ---------------- */
+function renderCopriForm(){
+  const sel=$('cDay'), cur=sel.value;
+  sel.innerHTML=Array.from({length:S.days},(_,d)=>`<option value="${d}">${dLabel(d,1)}</option>`).join('');
+  if(cur&&+cur<S.days) sel.value=cur;
+  const st=allStats();
+  $('cQuick').innerHTML=st.gaps.slice(0,40).map(g=>`<button data-d="${g.d}" data-k="${g.k}" data-r="${g.r}">${dLabel(g.d,1)} · ${CODES[g.k]} · ${g.r} (−${g.m})</button>`).join('')||'<span class="small muted">Nessun turno scoperto.</span>';
+  $('cQuick').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('cDay').value=b.dataset.d;$('cShift').value=b.dataset.k;$('cRole').value=b.dataset.r;search();});
+}
+function search(){
+  const d=+$('cDay').value,k=$('cShift').value,role=$('cRole').value,R=S.rules;
+  const st=allStats(); const have=st.C[role][k][d], need=S.need[role][k];
+  $('cTitle').textContent=`Candidati per ${CODES[k].toLowerCase()} di ${dLabel(d,1)} · ${role==='INF'?'infermieri':'OSS'} presenti ${have} su ${need}`;
+  const ok=[],no=[];
+  for(const p of S.staff.filter(q=>q.role===role)){
+    const base=analyze(p); const g=(S.grid[p.id]||[]).slice(); const c=parse(g[d]);
+    let nk=null, label='';
+    if(c.k===k||(c.k==='D'&&k!=='N')){no.push([p,'è già in servizio in quel turno']);continue;}
+    if(ABS.includes(c.k)){no.push([p,'è assente ('+CODES[c.k].toLowerCase()+')']);continue;}
+    if(c.k==='S'){no.push([p,'è in smonto notte']);continue;}
+    if(c.k==='N'||(c.k&&k==='N'&&WORK.includes(c.k))){no.push([p,'ha già un turno che si sovrappone']);continue;}
+    if((c.k==='M'&&k==='P')||(c.k==='P'&&k==='M')){nk='D';label='diventa doppio turno';}
+    else if(!c.k||c.k==='R'){nk=k;label=c.k==='R'?'rinuncia a un riposo':'giorno libero';}
+    else {no.push([p,'non compatibile']);continue;}
+    g[d]=fmtCell({k:nk,x:true,e:0});
+    const after=analyze(p,g);
+    const prob=[];
+    const newV=after.viol.filter(v=>!base.viol.some(b=>b.d===v.d&&b.gap===v.gap));
+    if(newV.length) prob.push('riposo di '+newV[0].gap+' h (minimo '+R.rest+')');
+    if(after.maxRun>R.maxConsec&&after.maxRun>base.maxRun) prob.push(after.maxRun+' giorni consecutivi');
+    if(after.maxWeek>R.maxWeek) prob.push(after.maxWeek+' h in 7 giorni (max '+R.maxWeek+')');
+    if(prob.length){no.push([p,prob.join(', ')]);continue;}
+    ok.push({p,base,after,label,nk});
+  }
+  ok.sort((a,b)=>a.after.score-b.after.score||a.base.addl-b.base.addl||a.base.hours-b.base.hours);
+  let h=`<thead><tr><th>#</th><th>Codice</th><th>Indice oggi</th><th>Dopo</th><th class="num">Aggiuntivi nel periodo</th><th>Situazione</th><th></th></tr></thead><tbody>`;
+  ok.forEach((o,i)=>{h+=`<tr><td>${i+1}</td><td><b>${esc(o.p.code)}</b></td><td><span class="band ${o.base.band}">${o.base.score}</span></td><td><span class="band ${o.after.band}">${o.after.score}</span></td><td class="num">${o.base.addl}</td>
+    <td>${o.nk==='D'?'<span class="warn">'+o.label+'</span>':o.label} · <span class="ok">riposi rispettati</span></td><td><button class="btn sm" data-id="${o.p.id}" data-k="${o.nk}">Assegna</button></td></tr>`;});
+  if(!ok.length) h+=`<tr><td colspan="7"><b class="ko">Nessuno può coprire rispettando le regole.</b> Il turno resta scoperto: è un dato da segnalare come carenza, non da risolvere con un'eccezione.</td></tr>`;
+  $('cRes').innerHTML=h+'</tbody>';
+  $('cRes').querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>{S.grid[b.dataset.id][d]=fmtCell({k:b.dataset.k,x:true,e:0});save();renderAll();search();});
+  $('cExcl').innerHTML=no.length?'<b>Esclusi:</b> '+no.map(([p,r])=>`${esc(p.code)} (${r})`).join(' · '):'';
+}
+$('cGo').onclick=search;
+
+/* ---------------- indagine vs reparto ---------------- */
+function renderInd(){
+  const st=allStats(),A=st.A,n=A.length||1,R=S.rules;
+  const cov=st.need?1-st.miss/st.need:1;
+  const ge3=A.filter(x=>x.addl>=3).length, ge6=A.filter(x=>x.addl>=6).length;
+  const withF=A.filter(x=>x.fat!==null), hiF=withF.filter(x=>x.fat>=R.fatHigh).length;
+  const aggrP=A.filter(x=>x.aggr).length;
+  // giorni con assenza imprevista (malattia o permesso) e turni scoperti in quei giorni
+  const absDays=new Set(); S.staff.forEach(p=>(S.grid[p.id]||[]).forEach((c,d)=>{const k=parse(c).k;if(k==='A'||k==='L')absDays.add(d)}));
+  const missDay=d=>st.gaps.filter(g=>g.d===d).reduce((a,g)=>a+g.m,0);
+  const dA=[...absDays], dN=Array.from({length:S.days},(_,d)=>d).filter(d=>!absDays.has(d));
+  const mA=dA.length?dA.reduce((a,d)=>a+missDay(d),0)/dA.length:0, mN=dN.length?dN.reduce((a,d)=>a+missDay(d),0)/dN.length:0;
+  const rows=[
+    ['Personale','78,4%',.784,'29 su 37 percepiscono spesso o quasi sempre una presenza insufficiente di infermieri e OSS.',
+      pct(1-cov),1-cov,`posti scoperti rispetto al fabbisogno (${st.miss} su ${st.need}). Il dato quantifica quanti mancano e in quale turno: ${['M','P','N'].map(k=>CODES[k].toLowerCase()+' '+(st.missBy.INF[k]+st.missBy.OSS[k])).join(', ')}.`],
+    ['Turni','70,3%',.703,'26 su 37 indicano almeno tre prolungamenti o turni aggiuntivi nell\'ultimo mese; 9 ne indicano almeno sei.',
+      pct(ge3/n),ge3/n,`del personale del reparto ha almeno 3 tra prolungamenti, turni aggiuntivi e doppi nel periodo (${ge3} su ${A.length}); ${ge6} ne hanno almeno 6. Stessa soglia del questionario.`],
+    ['Benessere','73,0%',.73,'27 su 37 riferiscono spesso o quasi ogni giorno una stanchezza difficile da recuperare.',
+      withF.length?pct(hiF/withF.length):'—',withF.length?hiF/withF.length:0,`di chi ha risposto al check-in riporta in media stanchezza «spesso» o «quasi ogni giorno» (${hiF} su ${withF.length}). Stessa domanda, ripetuta ogni settimana.`],
+    ['Aggressioni','67,6%',.676,'25 su 37 indicano almeno un episodio personale di insulto, minaccia o aggressione fisica nei dodici mesi.',
+      pct(aggrP/n),aggrP/n,`del personale ha segnalato almeno un episodio nel periodo di ${S.days} giorni, non in dodici mesi: il dato del reparto è per forza più basso e va letto nel tempo.`],
+    ['Coperture','70,3%',.703,'26 su 37 indicano che, con assenze impreviste, la sostituzione è raramente o quasi mai adeguata.',
+      dA.length?fmt1(mA)+' vs '+fmt1(mN):'—',(mA+mN)?mA/(mA+mN):0,`posti scoperti al giorno: in media ${fmt1(mA)} nei ${dA.length} giorni con malattie o permessi, ${fmt1(mN)} negli altri giorni. Se la differenza è ampia, le assenze impreviste non vengono sostituite.`],
+    ['Permanenza','40,5%',.405,'15 su 37 indicano un trasferimento o un\'uscita come possibilità concreta.',
+      '—',0,'non si misura dai turni. Da raccogliere con colloqui periodici e con i motivi dichiarati in uscita, come proposto nel progetto.']
+  ];
+  let h='<div class="h">Area</div><div class="h">Questionario · 37 dipendenti</div><div class="h">Reparto · '+esc(S.reparto)+'</div>';
+  for(const r of rows){
+    h+=`<div class="t">${r[0]}</div>
+      <div><div class="big s">${r[1]}</div><div class="hbar"><i style="width:${r[2]*100}%;background:var(--blue)"></i></div><div class="note">${r[3]}</div></div>
+      <div><div class="big m">${r[4]}</div><div class="hbar"><i style="width:${Math.min(1,r[5])*100}%;background:var(--red)"></i></div><div class="note">${r[6]}</div></div>`;
+  }
+  $('cmp').innerHTML=h;
+}
+
+/* ---------------- impostazioni ---------------- */
+function numIn(path,val,min,max,step){return `<input class="tiny" type="number" data-path="${path}" value="${val}" ${min!=null?'min="'+min+'"':''} ${max!=null?'max="'+max+'"':''} step="${step||1}">`;}
+function renderSet(){
+  $('sStart').value=S.start; $('sDays').value=S.days; $('sPat').value=S.patients;
+  $('needT').innerHTML='<thead><tr><th></th><th>Mattina</th><th>Pom.</th><th>Notte</th></tr></thead><tbody>'+
+    ['INF','OSS'].map(r=>`<tr><td><b>${r}</b></td>${['M','P','N'].map(k=>`<td>${numIn('need.'+r+'.'+k,S.need[r][k],0,30)}</td>`).join('')}</tr>`).join('')+'</tbody>';
+  $('shiftT').innerHTML='<thead><tr><th></th><th>Inizio (ora)</th><th>Durata (h)</th></tr></thead><tbody>'+
+    ['M','P','N'].map(k=>`<tr><td><b>${CODES[k]}</b></td><td>${numIn('shifts.'+k+'.s',S.shifts[k].s,0,23)}</td><td>${numIn('shifts.'+k+'.d',S.shifts[k].d,1,14)}</td></tr>`).join('')+'</tbody>';
+  const RL=[['rest','Riposo minimo tra due turni (h)'],['maxWeek','Massimo ore in 7 giorni'],['contract','Orario contrattuale settimanale (h)'],['maxConsec','Massimo giorni lavorativi di fila'],['nightsMax','Notti nel periodo oltre cui scatta il punteggio'],['ratio','Soglia pazienti per infermiere (1:x)'],['fatHigh','Stanchezza «alta» da (1–5)']];
+  $('rulesT').innerHTML='<tbody>'+RL.map(([k,l])=>`<tr><td>${l}</td><td class="num">${numIn('rules.'+k,S.rules[k],0,200,k==='ratio'?0.5:1)}</td></tr>`).join('')+'</tbody>';
+  const WL=[['rest','Ogni riposo sotto soglia'],['extra','Ogni turno aggiuntivo o prolungamento'],['dbl','Ogni doppio turno'],['overH','Ogni ora oltre contratto (max 20)'],['nights','Ogni notte oltre soglia'],['consec','Giorni di fila o 48 h superati'],['fat','Ogni punto di stanchezza sopra 1'],['aggr','Ogni aggressione']];
+  $('wT').innerHTML='<tbody>'+WL.map(([k,l])=>`<tr><td>${l}</td><td class="num">${numIn('w.'+k,S.w[k],0,50,0.5)}</td></tr>`).join('')+'</tbody>';
+  $('staffT').innerHTML='<thead><tr><th>Codice</th><th>Profilo</th><th>Part-time %</th><th></th></tr></thead><tbody>'+
+    S.staff.map(p=>`<tr><td><input class="tiny" style="width:120px;text-align:left" data-sid="${p.id}" data-sf="code" value="${esc(p.code)}"></td>
+    <td><select class="tiny" data-sid="${p.id}" data-sf="role"><option ${p.role==='INF'?'selected':''}>INF</option><option ${p.role==='OSS'?'selected':''}>OSS</option></select></td>
+    <td><input class="tiny" type="number" min="10" max="100" data-sid="${p.id}" data-sf="pt" value="${p.pt}"></td>
+    <td><button class="btn sec sm" data-del="${p.id}">Rimuovi</button></td></tr>`).join('')+'</tbody>';
+  document.querySelectorAll('#t-set [data-path]').forEach(el=>el.onchange=()=>{
+    const ks=el.dataset.path.split('.'); let o=S; for(let i=0;i<ks.length-1;i++) o=o[ks[i]]; o[ks[ks.length-1]]=+el.value; save(); renderAll(true);
+  });
+  document.querySelectorAll('#staffT [data-sf]').forEach(el=>el.onchange=()=>{
+    const p=S.staff.find(q=>q.id===el.dataset.sid); const f=el.dataset.sf; p[f]=f==='pt'?Math.max(10,Math.min(100,+el.value||100)):el.value.trim()||p[f]; save(); renderAll(true);
+  });
+  document.querySelectorAll('#staffT [data-del]').forEach(b=>b.onclick=()=>{
+    const p=S.staff.find(q=>q.id===b.dataset.del); if(!confirmSafe('Rimuovere '+p.code+' e i suoi turni?')) return;
+    S.staff=S.staff.filter(q=>q.id!==p.id); delete S.grid[p.id]; delete S.well[p.id]; save(); renderAll();
+  });
+}
+function confirmSafe(msg){try{return window.confirm(msg)}catch(e){return true}}
+function addStaff(role){
+  const n=S.staff.filter(p=>p.role===role).length+1; const id=role[0].toLowerCase()+Date.now().toString(36);
+  S.staff.push({id,code:role+'-'+String(n).padStart(2,'0'),role,pt:100}); S.grid[id]=Array(S.days).fill(''); S.well[id]=[]; save(); renderAll();
+}
+$('addInf').onclick=()=>addStaff('INF'); $('addOss').onclick=()=>addStaff('OSS');
+$('sApplyPer').onclick=()=>{
+  const nd=Math.max(7,Math.min(42,+$('sDays').value||28)); const ns=$('sStart').value||S.start;
+  for(const p of S.staff){const g=S.grid[p.id]||[]; S.grid[p.id]=Array.from({length:nd},(_,d)=>g[d]||'');}
+  S.days=nd; S.start=ns; S.patients=Math.max(0,+$('sPat').value||0); save(); renderAll();
+};
+$('sPat').onchange=()=>{S.patients=Math.max(0,+$('sPat').value||0);save();renderAll(true);};
+function download(name,text,type){const b=new Blob([text],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
+$('bExp').onclick=()=>download('carichi-'+S.start+'.json',JSON.stringify(S,null,1),'application/json');
+$('bImp').onchange=e=>{const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{try{const o=JSON.parse(r.result); if(o.v!==1||!Array.isArray(o.staff)) throw 0; S=Object.assign(JSON.parse(JSON.stringify(BASE)),o); save(); renderAll();}catch(err){alertSafe('File non valido: deve essere un export di Carichi in chiaro.');}}; r.readAsText(f); e.target.value='';};
+function alertSafe(m){try{alert(m)}catch(e){}}
+$('bCsv').onclick=()=>{
+  const A=allStats().A; const H=['codice','profilo','indice','fascia','ore','ore_attese','ore_oltre','notti','doppi','aggiuntivi','prolungamenti','riposi_sotto_soglia','max_giorni_consecutivi','max_ore_7gg','malattia_gg','permessi_gg','ferie_gg','stanchezza_media','aggressioni'];
+  const L=A.map(x=>[x.p.code,x.p.role,x.score,{g:'verde',a:'gialla',r:'rossa'}[x.band],x.hours,Math.round(x.expected*10)/10,Math.round(x.over*10)/10,x.nights,x.dbl,x.extra,x.prolong,x.viol.length,x.maxRun,x.maxWeek,x.abs.A,x.abs.L,x.abs.F,x.fat===null?'':Math.round(x.fat*10)/10,x.aggr].join(';'));
+  download('indicatori-'+S.start+'.csv','﻿'+[H.join(';')].concat(L).join('\n'),'text/csv');
+};
+$('bDemo').onclick=()=>{if(confirmSafe('Sostituire i dati attuali con i dati dimostrativi?')){S=demo();save();renderAll();}};
+$('bEmpty').onclick=()=>{if(confirmSafe('Svuotare turni e check-in (il personale resta)?')){S.staff.forEach(p=>{S.grid[p.id]=Array(S.days).fill('');S.well[p.id]=[];});save();renderAll();}};
+
+/* ---------------- generale ---------------- */
+$('reparto').oninput=e=>{S.reparto=e.target.value;save();renderPer();};
+$('bPrint').onclick=()=>{try{window.print()}catch(e){}};
+function renderPer(){$('perLabel').textContent=dLabel(0,1)+' – '+dLabel(S.days-1,1)+' · '+S.days+' giorni';}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('main > section').forEach(s=>s.classList.toggle('hide',s.id!=='t-'+b.dataset.t));
+  try{history.replaceState(null,'','#'+b.dataset.t)}catch(e){}
+  $('picker').classList.add('hide');
+});
+function renderAll(keepSet){
+  $('reparto').value=S.reparto; renderPer();
+  renderDash(); renderGrid(); renderWell(); renderCopriForm(); renderInd();
+  if(!keepSet) renderSet();
+}
+renderLegend(); renderAll();
+const h0=(location.hash||'').slice(1); const tb=document.querySelector(`#tabs button[data-t="${h0}"]`); if(tb) tb.click();
+window.__S=()=>S;
+})();
+</script>
+</body>
+</html>
